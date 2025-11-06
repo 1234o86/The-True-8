@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The True 8 - Penentu Kepastian</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-magic"></i> The True 8</h1>
+        <p class="tagline">Tanyakan takdir Anda, dapatkan jawaban acak: Pasti, Mungkin, atau Tidak.</p>
+        
+        <div class="input-section">
+            <textarea id="questionInput" placeholder="Masukkan pertanyaan yang perlu dijawab (contoh: Apakah hari ini akan hujan?)" rows="3"></textarea>
+            <button id="answerButton" class="cta-button"><i class="fas fa-dice"></i> Dapatkan Jawaban</button>
+        </div>
+
+        <div id="resultContainer" class="result-container">
+            <p id="questionDisplay" class="question-display"></p>
+            <div id="answerDisplay" class="answer-display">
+                <span class="initial-text">...Menunggu Pertanyaan...</span>
+            </div>
+        </div>
+        
+        <div id="errorMsg" class="error-message"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

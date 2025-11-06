@@ -1,0 +1,287 @@
+:root {
+    --primary-color: #8b5cf6; /* Ungu Cerah */
+    --secondary-color: #c4b5fd; /* Ungu Muda */
+    --background-color: #1f2937; /* Abu-abu Gelap (Dark Mode) */
+    --card-color: #374151; /* Card Lebih Terang */
+    --text-color: #f3f4f6; /* Teks Cerah */
+    --success-color: #10b981; /* Hijau (Pasti) */
+    --warning-color: #f59e0b; /* Kuning (Mungkin) */
+    --danger-color: #ef4444; /* Merah (Tidak) */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background-color: var(--card-color);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-size: 2.5em;
+}
+
+.tagline {
+    color: var(--secondary-color);
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+/* --- Input dan Tombol --- */
+.input-section {
+    margin-bottom: 30px;
+}
+
+#questionInput {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--secondary-color);
+    border-radius: 8px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-size: 1.1em;
+    resize: none;
+    margin-bottom: 15px;
+    transition: border-color 0.3s;
+}
+
+#questionInput:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.cta-button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.cta-button:hover {
+    background-color: #6d28d9; /* Sedikit lebih gelap */
+}
+
+.cta-button:active {
+    transform: scale(0.98);
+}
+
+/* --- Area Hasil --- */
+.result-container {
+    background-color: var(--background-color);
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 20px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.question-display {
+    color: var(--secondary-color);
+    font-size: 0.9em;
+    margin-bottom: 15px;
+    min-height: 1.2em; /* Mencegah loncatan */
+}
+
+.answer-display {
+    font-size: 3em;
+    font-weight: 800;
+    transition: all 0.5s ease-in-out;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    min-height: 1.5em; /* Mencegah loncatan */
+    display: flex;
+    align-items: center;
+}
+
+.initial-text {
+    font-size: 1.2em;
+    color: #9ca3af;
+}
+
+/* Kelas untuk Animasi dan Warna Jawaban */
+.answer-display.shaking {
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(+2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(+4px, 0, 0); }
+}
+
+.answer-display.pasti {
+    color: var(--success-color);
+}
+
+.answer-display.mungkin {
+    color: var(--warning-color);
+}
+
+.answer-display.tidak {
+    color: var(--danger-color);
+}
+
+/* --- Pesan Error --- */
+.error-message {
+    color: var(--danger-color);
+    margin-top: 15px;
+    font-weight: bold;
+    min-height: 1em;
+}
+
+/* --- Responsif (untuk layar kecil) --- */
+@media (max-width: 480px) {
+    .container {
+        padding: 25px;
+    }
+    h1 {
+        font-size: 2em;
+    }
+    .answer-display {
+        font-size: 2.2em;
+    }
+    .cta-button {
+        width: 100%;
+    }
+}
+
+/* Ganti atau tambahkan di style.css */
+
+/* Animasi untuk "berpikir" yang lebih dramatis */
+@keyframes dramatic-spin {
+    0% { transform: scale(1) rotateY(0deg); opacity: 0.5; }
+    50% { transform: scale(1.1) rotateY(180deg); opacity: 1; }
+    100% { transform: scale(1) rotateY(360deg); opacity: 0.5; }
+}
+
+.answer-display.thinking {
+    animation: dramatic-spin 0.1s infinite cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    /* Ganti "shaking" dengan "thinking" */
+    font-size: 2.5em; /* Kecilkan sedikit saat berputar */
+    color: var(--secondary-color) !important;
+}
+
+/* Tambahkan efek glow pada jawaban */
+.answer-display.pasti {
+    color: var(--success-color);
+    text-shadow: 0 0 15px var(--success-color); /* Efek glow */
+}
+.answer-display.mungkin {
+    color: var(--warning-color);
+    text-shadow: 0 0 15px var(--warning-color);
+}
+.answer-display.tidak {
+    color: var(--danger-color);
+    text-shadow: 0 0 15px var(--danger-color);
+}
+
+/* Tambahkan atau modifikasi di style.css */
+#questionInput {
+    /* ... kode sebelumnya ... */
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+#questionInput:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px var(--primary-color), 0 0 5px rgba(0, 0, 0, 0.5); /* Efek fokus glow */
+}
+
+:root {
+    /* Pertahankan warna-warna utama untuk elemen lainnya */
+    --primary-color: #8b5cf6; /* Ungu Cerah */
+    --secondary-color: #c4b5fd; /* Ungu Muda */
+    --background-color-card: #374151; /* Card Lebih Terang (digunakan untuk card, bukan body) */
+    --text-color: #f3f4f6; /* Teks Cerah */
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif; /* Opsional: Ubah font */
+}
+
+/* --- PERUBAHAN UTAMA DI SINI --- */
+body {
+    /* Gradasi dari Biru Gelap ke Ungu, menuju Hitam */
+    background: linear-gradient(
+        135deg, 
+        #1c2541 0%,     /* Biru Gelap Awal */
+        #4a00e0 50%,     /* Ungu Terang di Tengah */
+        #000000 100%     /* Hitam Pekat di Akhir */
+    );
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+/* --- AKHIR PERUBAHAN UTAMA --- */
+
+
+.container {
+    /* Ganti background-color card agar kontras dengan body baru */
+    background-color: rgba(55, 65, 81, 0.9); /* Sedikit transparansi agar gradasi terlihat */
+    backdrop-filter: blur(5px); /* Efek blur ringan */
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); /* Shadow yang lebih kuat */
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+/* ... Kode CSS lainnya dipertahankan ... */
+
+.result-container {
+    background-color: #1f2937; /* Pertahankan background gelap untuk kontainer hasil */
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 20px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.6);
+}
+
+/* ... Kode CSS lainnya ... */
